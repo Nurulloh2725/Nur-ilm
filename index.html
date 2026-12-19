@@ -339,11 +339,11 @@
       e.target.value = formatAmount(e.target.value);
     });
 
-    function setupCopyButton(btn, targetEl) {
+    function setupCopyButton(btn, targetEl, copiedText = 'Nusxalandi!') {
       btn.addEventListener('click', () => {
         navigator.clipboard.writeText(targetEl.textContent).then(() => {
           const original = btn.textContent;
-          btn.textContent = 'Nusxalandi!';
+          btn.textContent = copiedText;
           setTimeout(() => {
             btn.textContent = original;
           }, 1500);
@@ -351,11 +351,11 @@
       });
     }
 
-    setupCopyButton(copyUzNewBtn, outUzNew);
-    setupCopyButton(copyUzStdBtn, outUzStd);
-    setupCopyButton(copyUzCyrBtn, outUzCyr);
-    setupCopyButton(copyRuBtn, outRu);
-    setupCopyButton(copyEnBtn, outEn);
+    setupCopyButton(copyUzNewBtn, outUzNew, 'Nusxalandi!');
+    setupCopyButton(copyUzStdBtn, outUzStd, 'Nusxalandi!');
+    setupCopyButton(copyUzCyrBtn, outUzCyr, 'Нусхаланди!');
+    setupCopyButton(copyRuBtn, outRu, 'Скопировано!');
+    setupCopyButton(copyEnBtn, outEn, 'Copied!');
   </script>
 
   <!-- Supabase va Qidiruv skripti -->
