@@ -52,6 +52,26 @@
           <span id="out-tiyin" class="font-bold">00</span>
         </div>
       </div>
+
+      <!-- Uz: matn shaklida -->
+      <div class="mt-4 pt-4 border-t">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-blue-600 uppercase">Uz</span>
+          <button
+            type="button"
+            id="copy-uz"
+            class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg font-medium transition"
+          >
+            Nusxalash
+          </button>
+        </div>
+        <div
+          id="out-uz"
+          class="bg-gray-50 border rounded-lg p-3 text-sm text-gray-800 min-h-[44px] break-words"
+        >
+          nol so'm 00 tiyin
+        </div>
+      </div>
     </aside>
 
     <!-- O'NG TARAF: Hujjat shablonlari va Qidiruv -->
@@ -102,17 +122,55 @@
     </div>
   </footer>
 
-  <!-- Summa formatlash skripti -->
+  <!-- Summa formatlash va Uz matnga o'girish skripti -->
   <script>
     const amountInput = document.getElementById('amount-input');
     const outSom = document.getElementById('out-som');
     const outTiyin = document.getElementById('out-tiyin');
+    const outUz = document.getElementById('out-uz');
+    const copyUzBtn = document.getElementById('copy-uz');
+
+    function numberToUzbekWords(numStr) {
+      const n = numStr.replace(/^0+/, '') || '0';
+      if (n === '0') return 'nol';
+
+      const ones = ['', 'bir', 'ikki', 'uch', 'to\'rt', 'besh', 'olti', 'yetti', 'sakkiz', 'to\'qqiz'];
+      const tens = ['', 'o\'n', 'yigirma', 'o\'ttiz', 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', 'to\'qson'];
+      const scales = ['', 'ming', 'million', 'milliard', 'trillion', 'kvadrillion'];
+
+      function convertChunk(num) {
+        const parts = [];
+        const h = Math.floor(num / 100);
+        const t = Math.floor((num % 100) / 10);
+        const o = num % 10;
+        if (h > 0) parts.push(ones[h] + ' yuz');
+        if (t > 0) parts.push(tens[t]);
+        if (o > 0) parts.push(ones[o]);
+        return parts.join(' ');
+      }
+
+      const chunks = [];
+      let s = n;
+      while (s.length > 0) {
+        const start = Math.max(0, s.length - 3);
+        chunks.push(parseInt(s.slice(start), 10));
+        s = s.slice(0, start);
+      }
+
+      const words = [];
+      for (let i = chunks.length - 1; i >= 0; i--) {
+        if (chunks[i] === 0) continue;
+        const chunkWords = convertChunk(chunks[i]);
+        const scale = scales[i] || '';
+        words.push(scale ? chunkWords + ' ' + scale : chunkWords);
+      }
+
+      return words.join(' ').trim();
+    }
 
     function formatAmount(raw) {
-      // Faqat raqamlar, nuqta va vergulni qoldiramiz
       let cleaned = raw.replace(/[^0-9.,]/g, '');
 
-      // Birinchi uchragan '.' yoki ',' ni o'nlik ajratuvchi deb olamiz
       const sepIndex = cleaned.search(/[.,]/);
       let intPart = cleaned;
       let decPart = '';
@@ -124,25 +182,35 @@
         decPart = cleaned.slice(sepIndex + 1).replace(/[.,]/g, '').slice(0, 2);
       }
 
-      // Oldidagi ortiqcha nollarni olib tashlash (agar 0 o'zi bo'lmasa)
       if (intPart.length > 1) {
         intPart = intPart.replace(/^0+/, '') || '0';
       }
 
-      // Har 3 ta raqamdan keyin bo'sh joy qo'yish
       const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-
       const displayValue = sepIndex !== -1 ? formattedInt + sepChar + decPart : formattedInt;
 
-      // Natijani ko'rsatish
+      const tiyinStr = (decPart || '0').padEnd(2, '0');
       outSom.textContent = formattedInt || '0';
-      outTiyin.textContent = (decPart || '0').padEnd(2, '0');
+      outTiyin.textContent = tiyinStr;
+
+      const uzWords = numberToUzbekWords(intPart || '0');
+      outUz.textContent = `${uzWords} so'm ${tiyinStr} tiyin`;
 
       return displayValue;
     }
 
     amountInput.addEventListener('input', (e) => {
       e.target.value = formatAmount(e.target.value);
+    });
+
+    copyUzBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(outUz.textContent).then(() => {
+        const original = copyUzBtn.textContent;
+        copyUzBtn.textContent = 'Nusxalandi!';
+        setTimeout(() => {
+          copyUzBtn.textContent = original;
+        }, 1500);
+      });
     });
   </script>
 
