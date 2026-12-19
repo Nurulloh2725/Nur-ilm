@@ -38,13 +38,13 @@
         class="w-full px-4 py-3 border rounded-xl text-lg font-semibold tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50"
       />
       <p class="text-xs text-gray-400 mt-2">
-        Har 3 ta raqamda bo'sh joy avtomatik qo'yiladi. <strong>.</strong> yoki <strong>,</strong> — tiyin.
+        Har 3 ta raqamda böş joy avtomatik qöyiladi. <strong>.</strong> yoki <strong>,</strong> — tiyin.
       </p>
 
-      <!-- Natija (so'm va tiyin) -->
+      <!-- Natija (söm va tiyin) -->
       <div class="mt-4 pt-4 border-t text-sm flex flex-col gap-1.5 text-gray-700">
         <div class="flex justify-between">
-          <span class="text-gray-500">So'm:</span>
+          <span class="text-gray-500">Söm:</span>
           <span id="out-som" class="font-bold">0</span>
         </div>
         <div class="flex justify-between">
@@ -53,7 +53,7 @@
         </div>
       </div>
 
-      <!-- Uz: matn shaklida -->
+      <!-- Uz: matn shaklida (yangi alifbo) -->
       <div class="mt-4 pt-4 border-t">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-xs font-bold text-blue-600 uppercase">Uz</span>
@@ -69,7 +69,7 @@
           id="out-uz"
           class="bg-gray-50 border rounded-lg p-3 text-sm text-gray-800 min-h-[44px] break-words"
         >
-          nol so'm 00 tiyin
+          Nol söm 00 tiyin
         </div>
       </div>
     </aside>
@@ -122,7 +122,7 @@
     </div>
   </footer>
 
-  <!-- Summa formatlash va Uz matnga o'girish skripti -->
+  <!-- Summa formatlash va Uz (yangi alifbo) matnga o'girish skripti -->
   <script>
     const amountInput = document.getElementById('amount-input');
     const outSom = document.getElementById('out-som');
@@ -130,12 +130,17 @@
     const outUz = document.getElementById('out-uz');
     const copyUzBtn = document.getElementById('copy-uz');
 
+    function capitalizeFirst(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
     function numberToUzbekWords(numStr) {
       const n = numStr.replace(/^0+/, '') || '0';
       if (n === '0') return 'nol';
 
-      const ones = ['', 'bir', 'ikki', 'uch', 'to\'rt', 'besh', 'olti', 'yetti', 'sakkiz', 'to\'qqiz'];
-      const tens = ['', 'o\'n', 'yigirma', 'o\'ttiz', 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', 'to\'qson'];
+      const ones = ['', 'bir', 'ikki', 'uç', 'tört', 'beş', 'olti', 'yetti', 'sakkiz', 'töqqiz'];
+      const tens = ['', 'ön', 'yigirma', 'öttiz', 'qirq', 'ellik', 'oltmiş', 'yetmiş', 'sakson', 'töqson'];
       const scales = ['', 'ming', 'million', 'milliard', 'trillion', 'kvadrillion'];
 
       function convertChunk(num) {
@@ -193,8 +198,8 @@
       outSom.textContent = formattedInt || '0';
       outTiyin.textContent = tiyinStr;
 
-      const uzWords = numberToUzbekWords(intPart || '0');
-      outUz.textContent = `${uzWords} so'm ${tiyinStr} tiyin`;
+      const uzWords = capitalizeFirst(numberToUzbekWords(intPart || '0'));
+      outUz.textContent = `${uzWords} söm ${tiyinStr} tiyin`;
 
       return displayValue;
     }
