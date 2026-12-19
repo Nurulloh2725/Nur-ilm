@@ -92,6 +92,26 @@
           Nol so‘m 00 tiyin
         </div>
       </div>
+
+      <!-- Ўз (kirill): matn shaklida -->
+      <div class="mt-4 pt-4 border-t">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-purple-600">Ўз (кирилл)</span>
+          <button
+            type="button"
+            id="copy-uz-cyr"
+            class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 px-2.5 py-1 rounded-lg font-medium transition"
+          >
+            Nusxalash
+          </button>
+        </div>
+        <div
+          id="out-uz-cyr"
+          class="bg-gray-50 border rounded-lg p-3 text-sm text-gray-800 min-h-[44px] break-words"
+        >
+          Нол сўм 00 тийин
+        </div>
+      </div>
     </aside>
 
     <!-- O'NG TARAF: Hujjat shablonlari va Qidiruv -->
@@ -149,24 +169,26 @@
     const outTiyin = document.getElementById('out-tiyin');
     const outUzNew = document.getElementById('out-uz-new');
     const outUzStd = document.getElementById('out-uz-std');
+    const outUzCyr = document.getElementById('out-uz-cyr');
     const copyUzNewBtn = document.getElementById('copy-uz-new');
     const copyUzStdBtn = document.getElementById('copy-uz-std');
+    const copyUzCyrBtn = document.getElementById('copy-uz-cyr');
 
     function capitalizeFirst(str) {
       if (!str) return '';
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
 
-    function convertChunks(numStr, ones, tens, scales) {
+    function convertChunks(numStr, ones, tens, scales, hundredWord, zeroWord) {
       const n = numStr.replace(/^0+/, '') || '0';
-      if (n === '0') return 'nol';
+      if (n === '0') return zeroWord;
 
       function convertChunk(num) {
         const parts = [];
         const h = Math.floor(num / 100);
         const t = Math.floor((num % 100) / 10);
         const o = num % 10;
-        if (h > 0) parts.push(ones[h] + ' yuz');
+        if (h > 0) parts.push(ones[h] + ' ' + hundredWord);
         if (t > 0) parts.push(tens[t]);
         if (o > 0) parts.push(ones[o]);
         return parts.join(' ');
@@ -195,14 +217,21 @@
       const ones = ['', 'bir', 'ikki', 'uç', 'tört', 'beş', 'olti', 'yetti', 'sakkiz', 'töqqiz'];
       const tens = ['', 'ön', 'yigirma', 'öttiz', 'qirq', 'ellik', 'oltmiş', 'yetmiş', 'sakson', 'töqson'];
       const scales = ['', 'ming', 'million', 'milliard', 'trillion', 'kvadrillion'];
-      return convertChunks(numStr, ones, tens, scales);
+      return convertChunks(numStr, ones, tens, scales, 'yuz', 'nol');
     }
 
     function numberToUzStd(numStr) {
       const ones = ['', 'bir', 'ikki', 'uch', 'to‘rt', 'besh', 'olti', 'yetti', 'sakkiz', 'to‘qqiz'];
       const tens = ['', 'o‘n', 'yigirma', 'o‘ttiz', 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', 'to‘qson'];
       const scales = ['', 'ming', 'million', 'milliard', 'trillion', 'kvadrillion'];
-      return convertChunks(numStr, ones, tens, scales);
+      return convertChunks(numStr, ones, tens, scales, 'yuz', 'nol');
+    }
+
+    function numberToUzCyr(numStr) {
+      const ones = ['', 'бир', 'икки', 'уч', 'тўрт', 'беш', 'олти', 'етти', 'саккиз', 'тўққиз'];
+      const tens = ['', 'ўн', 'йигирма', 'ўттиз', 'қирқ', 'эллик', 'олтмиш', 'етмиш', 'саксон', 'тўқсон'];
+      const scales = ['', 'минг', 'миллион', 'миллиард', 'триллион', 'квадриллион'];
+      return convertChunks(numStr, ones, tens, scales, 'юз', 'нол');
     }
 
     function formatAmount(raw) {
@@ -236,6 +265,9 @@
       const uzStdWords = capitalizeFirst(numberToUzStd(intPart || '0'));
       outUzStd.textContent = `${uzStdWords} so‘m ${tiyinStr} tiyin`;
 
+      const uzCyrWords = capitalizeFirst(numberToUzCyr(intPart || '0'));
+      outUzCyr.textContent = `${uzCyrWords} сўм ${tiyinStr} тийин`;
+
       return displayValue;
     }
 
@@ -257,6 +289,7 @@
 
     setupCopyButton(copyUzNewBtn, outUzNew);
     setupCopyButton(copyUzStdBtn, outUzStd);
+    setupCopyButton(copyUzCyrBtn, outUzCyr);
   </script>
 
   <!-- Supabase va Qidiruv skripti -->
