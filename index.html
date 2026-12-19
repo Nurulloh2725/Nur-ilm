@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shablonlar.uz — Hujjat shablonlari platformasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Yuqori menyu -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">Shablonlar.uz</h1>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
+        Google bilan kirish
+      </button>
+    </div>
+  </header>
+
+  <!-- Asosiy qism -->
+  <main class="max-w-5xl mx-auto px-4 py-12 text-center">
+    <h2 class="text-3xl font-bold mb-3">Tayyor hujjat shablonlari</h2>
+    <p class="text-gray-600 mb-8">Word, Excel va PDF formatdagi shartnomalar, arizalar va hisobotlar</p>
+
+    <!-- Qidiruv -->
+    <input
+      type="text"
+      id="search"
+      placeholder="Shablon nomini qidiring (masalan: Shartnoma, Ariza)..."
+      class="w-full max-w-xl px-4 py-3 border rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-10"
+    />
+
+    <!-- Shablonlar ro'yxati -->
+    <div id="templates" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">DOCX</span>
+        <h3 class="font-bold text-lg mt-3">Mehnat shartnomasi</h3>
+        <p class="text-sm text-gray-500 mt-1">Xodimni ishga qabul qilish uchun standart shartnoma shabloni.</p>
+        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
+          Yuklab olish
+        </button>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">XLSX</span>
+        <h3 class="font-bold text-lg mt-3">Xarajatlar hisoboti</h3>
+        <p class="text-sm text-gray-500 mt-1">Oylik kirim-chiqimni avtomatik hisoblovchi Excel jadvali.</p>
+        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
+          Yuklab olish
+        </button>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow-sm border">
+        <span class="text-xs font-semibold text-red-600 bg-red-50 px-2 py-1 rounded">PDF</span>
+        <h3 class="font-bold text-lg mt-3">Ishonchnoma namunasi</h3>
+        <p class="text-sm text-gray-500 mt-1">Avtomobil yoki hujjatlar uchun tayyor ishonchnoma shakli.</p>
+        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
+          Yuklab olish
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
