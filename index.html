@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shablonlar.uz — Hujjat shablonlari platformasi</title>
+  <title>NURULLOH — nur-ilm.uz</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
   <!-- Yuqori menyu -->
   <header class="bg-white shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-      <h1 class="text-xl font-bold text-blue-600">Shablonlar.uz</h1>
-      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
+      <div>
+        <h1 class="text-xl font-bold text-blue-600 leading-tight">NURULLOH</h1>
+        <p class="text-xs text-gray-500">nur-ilm.uz</p>
+      </div>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition">
         Google bilan kirish
       </button>
     </div>
   </header>
 
   <!-- Asosiy qism -->
-  <main class="max-w-5xl mx-auto px-4 py-12 text-center">
+  <main class="max-w-3xl w-full mx-auto px-4 py-12 text-center flex-1">
     <h2 class="text-3xl font-bold mb-3">Tayyor hujjat shablonlari</h2>
     <p class="text-gray-600 mb-8">Word, Excel va PDF formatdagi shartnomalar, arizalar va hisobotlar</p>
 
@@ -26,39 +29,89 @@
     <input
       type="text"
       id="search"
-      placeholder="Shablon nomini qidiring (masalan: Shartnoma, Ariza)..."
-      class="w-full max-w-xl px-4 py-3 border rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-10"
+      placeholder="Hujjat nomini qidiring..."
+      class="w-full px-4 py-3 border rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-8 bg-white"
     />
 
-    <!-- Shablonlar ro'yxati -->
-    <div id="templates" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-      <div class="bg-white p-5 rounded-xl shadow-sm border">
-        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">DOCX</span>
-        <h3 class="font-bold text-lg mt-3">Mehnat shartnomasi</h3>
-        <p class="text-sm text-gray-500 mt-1">Xodimni ishga qabul qilish uchun standart shartnoma shabloni.</p>
-        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
-          Yuklab olish
-        </button>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl shadow-sm border">
-        <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">XLSX</span>
-        <h3 class="font-bold text-lg mt-3">Xarajatlar hisoboti</h3>
-        <p class="text-sm text-gray-500 mt-1">Oylik kirim-chiqimni avtomatik hisoblovchi Excel jadvali.</p>
-        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
-          Yuklab olish
-        </button>
-      </div>
-
-      <div class="bg-white p-5 rounded-xl shadow-sm border">
-        <span class="text-xs font-semibold text-red-600 bg-red-50 px-2 py-1 rounded">PDF</span>
-        <h3 class="font-bold text-lg mt-3">Ishonchnoma namunasi</h3>
-        <p class="text-sm text-gray-500 mt-1">Avtomobil yoki hujjatlar uchun tayyor ishonchnoma shakli.</p>
-        <button class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-lg text-sm font-medium">
-          Yuklab olish
-        </button>
+    <!-- Yuklangan hujjatlar ketma-ketlikda chiqadigan joy -->
+    <div id="documents-list" class="flex flex-col gap-3 text-left">
+      <div class="bg-white p-8 rounded-xl border border-dashed text-center text-gray-400">
+        Hozircha hujjatlar yuklanmagan. Tez orada shu yerda ketma-ket chiqadi.
       </div>
     </div>
   </main>
+
+  <!-- Pastki qism: Telegram va Instagram havolalari -->
+  <footer class="bg-white border-t py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+      <p>© 2026 NURULLOH • nur-ilm.uz</p>
+      <div class="flex items-center gap-5">
+        <a
+          href="https://t.me/Nur_Ilmuz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 text-blue-500 hover:text-blue-700 font-medium transition"
+        >
+          Telegram (@Nur_Ilmuz)
+        </a>
+        <a
+          href="https://instagram.com/Nur_Ilm.uz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1.5 text-pink-600 hover:text-pink-700 font-medium transition"
+        >
+          Instagram (@Nur_Ilm.uz)
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Qidiruv va hujjatlar ro'yxati skripti -->
+  <script>
+    const searchInput = document.getElementById('search');
+    const docsList = document.getElementById('documents-list');
+
+    // Keyinchalik Supabase'dan keladigan hujjatlar shu yerga ulanadi
+    const documents = [];
+
+    function renderDocuments(items) {
+      if (items.length === 0) {
+        docsList.innerHTML = `
+          <div class="bg-white p-8 rounded-xl border border-dashed text-center text-gray-400">
+            Hujjatlar topilmadi.
+          </div>
+        `;
+        return;
+      }
+
+      docsList.innerHTML = items.map(doc => `
+        <div class="bg-white p-4 rounded-xl shadow-sm border flex items-center justify-between gap-4 hover:shadow-md transition">
+          <div>
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">${doc.file_format}</span>
+            <h3 class="font-bold text-gray-800 mt-1">${doc.title}</h3>
+            ${doc.description ? `<p class="text-sm text-gray-500">${doc.description}</p>` : ''}
+          </div>
+          <a
+            href="${doc.file_url}"
+            target="_blank"
+            download
+            class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+          >
+            Yuklab olish
+          </a>
+        </div>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      if (documents.length === 0) return;
+      const filtered = documents.filter(doc =>
+        doc.title.toLowerCase().includes(query) ||
+        (doc.description && doc.description.toLowerCase().includes(query))
+      );
+      renderDocuments(filtered);
+    });
+  </script>
 </body>
 </html>
