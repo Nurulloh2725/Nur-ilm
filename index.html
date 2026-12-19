@@ -213,6 +213,10 @@
     const copyUzNewBtn = document.getElementById('copy-uz-new');
     const copyUzStdBtn = document.getElementById('copy-uz-std');
     const copyUzCyrBtn = document.getElementById('copy-uz-cyr');
+    const outRu = document.getElementById('out-ru');
+    const outEn = document.getElementById('out-en');
+    const copyRuBtn = document.getElementById('copy-ru');
+    const copyEnBtn = document.getElementById('copy-en');
 
     function capitalizeFirst(str) {
       if (!str) return '';
@@ -274,6 +278,20 @@
       return convertChunks(numStr, ones, tens, scales, 'юз', 'нол');
     }
 
+    function numberToRu(numStr) {
+      const ones = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+      const tens = ['', 'десять', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+      const scales = ['', 'тысяча', 'миллион', 'миллиард', 'триллион', 'квадриллион'];
+      return convertChunks(numStr, ones, tens, scales, 'сто', 'ноль');
+    }
+
+    function numberToEn(numStr) {
+      const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+      const tens = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+      const scales = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion'];
+      return convertChunks(numStr, ones, tens, scales, 'hundred', 'zero');
+    }
+
     function formatAmount(raw) {
       let cleaned = raw.replace(/[^0-9.,]/g, '');
 
@@ -308,9 +326,15 @@
       const uzCyrWords = capitalizeFirst(numberToUzCyr(intPart || '0'));
       outUzCyr.textContent = `${uzCyrWords} сўм ${tiyinStr} тийин`;
 
+      const ruWords = capitalizeFirst(numberToRu(intPart || '0'));
+      outRu.textContent = `${ruWords} сум ${tiyinStr} тийин`;
+
+      const enWords = capitalizeFirst(numberToEn(intPart || '0'));
+      outEn.textContent = `${enWords} soum ${tiyinStr} tiyin`;
+
       return displayValue;
     }
-
+    
     amountInput.addEventListener('input', (e) => {
       e.target.value = formatAmount(e.target.value);
     });
@@ -330,6 +354,8 @@
     setupCopyButton(copyUzNewBtn, outUzNew);
     setupCopyButton(copyUzStdBtn, outUzStd);
     setupCopyButton(copyUzCyrBtn, outUzCyr);
+    setupCopyButton(copyRuBtn, outRu);
+    setupCopyButton(copyEnBtn, outEn);
   </script>
 
   <!-- Supabase va Qidiruv skripti -->
